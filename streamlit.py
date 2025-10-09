@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/11rWgHdydW4_GuNUliXiGgi7ZbYQlTAVg
 """
 
-!pip install plotly scikit-learn hdbscan ipywidgets --quiet
+pip install plotly scikit-learn hdbscan ipywidgets --quiet
 
 import numpy as np
 import pandas as pd
