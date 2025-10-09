@@ -40,7 +40,7 @@ def scale_data(X, scaler_option):
 
 from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
 from sklearn.metrics import silhouette_score
-import hdbscan
+#import hdbscan
 from sklearn.metrics import silhouette_score
 import plotly.express as px
 from ipywidgets import interact, IntSlider, FloatSlider, Dropdown
@@ -61,8 +61,8 @@ def cluster_and_plot(dataset_type, n_samples, scaler_option, algorithm, k=3, eps
         model = DBSCAN(eps=eps, min_samples=min_samples)
     elif algorithm == "Agglomerative":
         model = AgglomerativeClustering(n_clusters=n_clusters, linkage=linkage)
-    elif algorithm == "HDBSCAN":
-        model = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size)
+    #elif algorithm == "HDBSCAN":
+       # model = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size)
 
     # Fit and predict clusters
     labels = model.fit_predict(X_scaled)
