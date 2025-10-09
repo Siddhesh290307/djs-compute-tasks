@@ -7,7 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/11rWgHdydW4_GuNUliXiGgi7ZbYQlTAVg
 """
 
-!pip install plotly scikit-learn hdbscan ipywidgets --quiet
 
 import numpy as np
 import pandas as pd
@@ -61,8 +60,8 @@ def cluster_and_plot(dataset_type, n_samples, scaler_option, algorithm, k=3, eps
         model = DBSCAN(eps=eps, min_samples=min_samples)
     elif algorithm == "Agglomerative":
         model = AgglomerativeClustering(n_clusters=n_clusters, linkage=linkage)
-    elif algorithm == "HDBSCAN":
-        model = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size)
+    #elif algorithm == "HDBSCAN":
+     #   model = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size)
 
     # Fit and predict clusters
     labels = model.fit_predict(X_scaled)
