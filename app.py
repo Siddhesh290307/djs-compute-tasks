@@ -18,9 +18,7 @@ import plotly.express as px
 import streamlit as st
 # import hdbscan  # Uncomment if you’ve installed it properly
 
-# -----------------------------
-# Dataset generation
-# -----------------------------
+#Generating dataset
 def generate_dataset(dataset_type, n_samples, n_features=2, n_clusters_true=3, noise=0.1):
     if dataset_type == "Blobs":
         X, y_true = make_blobs(n_samples=n_samples, n_features=n_features,
@@ -31,9 +29,7 @@ def generate_dataset(dataset_type, n_samples, n_features=2, n_clusters_true=3, n
     return X, df
 
 
-# -----------------------------
-# Scaling
-# -----------------------------
+#Scaling data as per what the user wants
 def scale_data(X, scaler_option):
     if scaler_option == "StandardScaler":
         scaler = StandardScaler()
@@ -46,9 +42,7 @@ def scale_data(X, scaler_option):
     return scaler.fit_transform(X)
 
 
-# -----------------------------
-# Clustering & Visualization
-# -----------------------------
+#Clustering dataset
 def cluster_and_plot(dataset_type, n_samples, scaler_option, algorithm,
                      k=3, eps=0.5, min_samples=5, n_clusters=3,
                      linkage='ward', min_cluster_size=10, n_features=2, noise=0.1):
